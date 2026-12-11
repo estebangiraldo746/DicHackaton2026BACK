@@ -30,6 +30,7 @@ supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 class ContactoInput(BaseModel):
     nombre: str
+    telefono: str | None = None
     sede: str
     tipo_paciente: str = "Particular"
     servicio: str = "General"
