@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administración | IPS Activa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+  <a class="skip" href="#admin-main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="IPS Activa, ir al inicio">
+        <img src="logo.png" alt="IPS Activa Atención Integral" width="249" height="65">
+      </a>
+      <a class="admin-home" href="index.html">Volver al sitio</a>
+    </div>
+  </header>
+
+  <main id="admin-main" class="admin-main wrap">
+    <section id="login-panel" class="admin-card" aria-labelledby="admin-title">
+      <p class="eyebrow dark">Acceso restringido</p>
+      <h1 id="admin-title">Panel de administración</h1>
+      <p class="admin-intro">Inicia sesión para consultar los mensajes recibidos.</p>
+      <form id="login-form" class="admin-form">
+        <label for="username">Usuario administrador</label>
+        <input id="username" name="username" type="text" autocomplete="username" required>
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button id="login-button" class="btn btn-blue" type="submit">Iniciar sesión</button>
+        <p id="login-status" class="admin-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="contacts-panel" class="contacts-panel" aria-labelledby="contacts-title" hidden>
+      <div class="contacts-heading">
+        <div>
+          <p class="eyebrow dark">Administración</p>
+          <h1 id="contacts-title">Mensajes recibidos</h1>
+        </div>
+        <button id="logout-button" class="btn btn-blue" type="button">Cerrar sesión</button>
+      </div>
+      <p id="contacts-status" class="admin-status" role="status" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Contactos recibidos por IPS Activa</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fecha</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Sede</th>
+              <th scope="col">Tipo de paciente</th>
+              <th scope="col">Servicio</th>
+              <th scope="col">Mensaje</th>
+              <th scope="col">Origen</th>
+            </tr>
+          </thead>
+          <tbody id="contacts-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
